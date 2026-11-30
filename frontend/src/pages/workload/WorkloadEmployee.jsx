@@ -427,9 +427,9 @@ const WorkloadEmployee = () => {
       {/* ========================================================================= */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 sm:p-6">
-          <div className="bg-[#e49b6b] border-2 border-[#b86d3d] rounded-xl shadow-2xl w-full max-w-5xl h-[88vh] flex flex-col overflow-hidden">
+          <div className="bg-white border-2 border-blue-800 rounded-xl shadow-2xl w-full max-w-5xl h-[88vh] flex flex-col overflow-hidden">
             {/* Modal Title Bar */}
-            <div className="bg-[#b86d3d] text-white px-5 py-3 flex items-center justify-between font-bold text-base select-none shadow-sm">
+            <div className="bg-gradient-to-r from-blue-900 to-indigo-800 text-white px-5 py-3 flex items-center justify-between font-bold text-base select-none shadow-sm">
               <span className="tracking-wide flex items-center gap-2">
                 <span>Select Employees</span>
                 <span className="text-xs bg-white/20 px-2.5 py-0.5 rounded-full font-semibold">
@@ -446,7 +446,7 @@ const WorkloadEmployee = () => {
             </div>
 
             {/* Modal Employee List Table */}
-            <div className="bg-white overflow-y-auto flex-1 border-b border-[#b86d3d]">
+            <div className="bg-white overflow-y-auto flex-1 border-b border-blue-200">
               <table className="w-full text-left border-collapse text-sm">
                 <thead className="bg-slate-100 text-slate-700 sticky top-0 border-b border-slate-200 font-bold uppercase select-none z-10">
                   <tr>
@@ -461,7 +461,7 @@ const WorkloadEmployee = () => {
                   {modalLoading ? (
                     <tr>
                       <td colSpan={5} className="py-16 text-center text-slate-500">
-                        <RefreshCw className="w-7 h-7 mx-auto animate-spin mb-2 text-amber-600" />
+                        <RefreshCw className="w-7 h-7 mx-auto animate-spin mb-2 text-blue-700" />
                         Loading full employee list...
                       </td>
                     </tr>
@@ -484,8 +484,8 @@ const WorkloadEmployee = () => {
                             isEnrolled
                               ? "bg-slate-100 text-slate-400 cursor-not-allowed"
                               : isSelected
-                              ? "bg-[#ff4e00] text-white font-bold"
-                              : "hover:bg-amber-50 text-slate-800"
+                              ? "bg-blue-700 text-white font-bold"
+                              : "hover:bg-blue-50 text-slate-800"
                           }`}
                         >
                           <td className="py-2.5 px-4 text-center">
@@ -522,8 +522,8 @@ const WorkloadEmployee = () => {
               </table>
             </div>
 
-            {/* Modal Bottom: Search Bar & Action Buttons (matching photo style) */}
-            <div className="bg-[#d9ecff] p-4 border-t border-[#b86d3d] flex flex-col gap-3">
+            {/* Modal Bottom: Search Bar & Action Buttons */}
+            <div className="bg-blue-50 p-4 border-t border-blue-200 flex flex-col gap-3">
               <div className="flex items-center gap-3">
                 <span className="text-sm font-bold text-slate-800 whitespace-nowrap">
                   Search:

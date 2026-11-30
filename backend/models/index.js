@@ -19,6 +19,7 @@ db.Religion = require("./Religion")(sequelize, Sequelize.DataTypes);
 db.WorkloadMaster = require("./WorkloadMaster")(sequelize, Sequelize.DataTypes);
 db.WorkloadEmployee = require("./WorkloadEmployee")(sequelize, Sequelize.DataTypes);
 db.WorkloadDailyEntry = require("./WorkloadDailyEntry")(sequelize, Sequelize.DataTypes);
+db.WorkloadStudyEntry = require("./WorkloadStudyEntry")(sequelize, Sequelize.DataTypes);
 db.Department = require('./Department')(sequelize, Sequelize.DataTypes);
 db.Designation = require('./Designation')(sequelize, Sequelize.DataTypes);
 db.EmploymentType = require('./EmploymentType')(sequelize, Sequelize.DataTypes);
@@ -806,6 +807,14 @@ if (db.WorkloadDailyEntry.associate) {
 }
 db.Employee.hasMany(db.WorkloadDailyEntry, { foreignKey: 'employeeId', as: 'workloadDailyEntries' });
 db.WorkloadMaster.hasMany(db.WorkloadDailyEntry, { foreignKey: 'workloadMasterId', as: 'dailyEntries' });
+
+// ==========================================
+// Workload Study Entry Associations
+// ==========================================
+if (db.WorkloadStudyEntry.associate) {
+  db.WorkloadStudyEntry.associate(db);
+}
+db.Employee.hasMany(db.WorkloadStudyEntry, { foreignKey: 'employeeId', as: 'workloadStudyEntries' });
 
 db.sequelize = sequelize;
 db.Sequelize = Sequelize;

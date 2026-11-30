@@ -73,6 +73,8 @@ import WorkloadDashboardLayout from "./pages/workload/WorkloadDashboardLayout";
 import WorkloadMaster from "./pages/workload/WorkloadMaster";
 import WorkloadEmployee from "./pages/workload/WorkloadEmployee";
 import WorkloadEntry from "./pages/workload/WorkloadEntry";
+import WorkloadDepartmentReports from "./pages/workload/WorkloadDepartmentReports";
+import WorkloadStudyPage from "./pages/workload/WorkloadStudyPage";
 import WorkloadPlaceholder from "./pages/workload/WorkloadPlaceholder";
 
 function NotFound() {
@@ -299,75 +301,33 @@ function App() {
           {/* Main Tab 2: Department Reports */}
           <Route
             path="department-reports"
-            element={
-              <WorkloadPlaceholder
-                title="Department Reports"
-                category="Reports"
-                description="Aggregated departmental workload reports, efficiency analysis, and machine allocation summaries."
-              />
-            }
+            element={<WorkloadDepartmentReports />}
           />
 
           {/* Main Tab 3: Study */}
           <Route
             path="study/preparatory"
-            element={
-              <WorkloadPlaceholder
-                title="Preparatory"
-                category="Study"
-                description="Workload time-study and allocation standards for Preparatory departments (Blow Room, Carding, Draw Frame, Simplex)."
-              />
-            }
+            element={<WorkloadStudyPage studyType="preparatory" title="Preparatory" />}
           />
           <Route
             path="study/preparatory-trainee"
-            element={
-              <WorkloadPlaceholder
-                title="Preparatory Trainee"
-                category="Study"
-                description="Trainee workload performance standards, training curve milestones, and supervisory evaluations for Preparatory."
-              />
-            }
+            element={<WorkloadStudyPage studyType="preparatory-trainee" title="Preparatory Trainee" />}
           />
           <Route
             path="study/sider"
-            element={
-              <WorkloadPlaceholder
-                title="Sider"
-                category="Study"
-                description="Ring spinning sider workload study, spindle break frequencies, piecing duration, and patrolling cycle analysis."
-              />
-            }
+            element={<WorkloadStudyPage studyType="sider" title="Sider" />}
           />
           <Route
             path="study/sider-trainee"
-            element={
-              <WorkloadPlaceholder
-                title="Sider Trainee"
-                category="Study"
-                description="Ring spinning sider trainee workload progression, side allocation benchmarks, and efficiency tracking."
-              />
-            }
+            element={<WorkloadStudyPage studyType="sider-trainee" title="Sider Trainee" />}
           />
           <Route
             path="study/auto"
-            element={
-              <WorkloadPlaceholder
-                title="Auto"
-                category="Study"
-                description="Autoconer and automated winding machinery workload studies, drum assignment capacities, and bobbin feed tracking."
-              />
-            }
+            element={<WorkloadStudyPage studyType="auto" title="Auto" />}
           />
           <Route
             path="study/auto-trainee"
-            element={
-              <WorkloadPlaceholder
-                title="Auto Trainee"
-                category="Study"
-                description="Autoconer trainee operator workload benchmarks, magazine replenishment speed, and quality checks."
-              />
-            }
+            element={<WorkloadStudyPage studyType="auto-trainee" title="Auto Trainee" />}
           />
         </Route>
 

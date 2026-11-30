@@ -58,9 +58,10 @@ const WorkloadDashboardLayout = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Accordion state - strictly two expandable sections: workload & study
+  // Accordion state - expandable sections: masters, transaction & study
   const [expandedSections, setExpandedSections] = useState({
-    workload: true,
+    masters: true,
+    transaction: true,
     study: false,
   });
 
@@ -82,8 +83,10 @@ const WorkloadDashboardLayout = () => {
   // Auto-expand the appropriate section based on current route
   useEffect(() => {
     const path = location.pathname;
-    if (path.includes("/workload-dashboard/workload")) {
-      setExpandedSections((prev) => ({ ...prev, workload: true }));
+    if (path.includes("/workload-dashboard/workload/entry")) {
+      setExpandedSections((prev) => ({ ...prev, transaction: true }));
+    } else if (path.includes("/workload-dashboard/workload")) {
+      setExpandedSections((prev) => ({ ...prev, masters: true }));
     } else if (path.includes("/workload-dashboard/study")) {
       setExpandedSections((prev) => ({ ...prev, study: true }));
     }
@@ -121,16 +124,16 @@ const WorkloadDashboardLayout = () => {
           </div>
         </div>
 
-        {/* Navigation Menu: Exactly THREE Main Tabs */}
+        {/* Navigation Menu */}
         <nav className="flex-1 overflow-y-auto py-3 space-y-1">
-          {/* ================= MAIN TAB 1: WORKLOAD (Expandable) ================= */}
+          {/* ================= MAIN TAB 1: MASTERS (Expandable) ================= */}
           <SectionHeader
-            title="Workload"
+            title="Masters"
             emoji="⚖️"
-            isOpen={expandedSections.workload}
-            onClick={() => toggleSection("workload")}
+            isOpen={expandedSections.masters}
+            onClick={() => toggleSection("masters")}
           />
-          <SectionWrapper isOpen={expandedSections.workload}>
+          <SectionWrapper isOpen={expandedSections.masters}>
             <li>
               <Link
                 to="/workload-dashboard/workload/master"
@@ -155,6 +158,16 @@ const WorkloadDashboardLayout = () => {
                 👥 Workload Employee
               </Link>
             </li>
+          </SectionWrapper>
+
+          {/* ================= MAIN TAB 2: TRANSACTION (Expandable) ================= */}
+          <SectionHeader
+            title="Transaction"
+            emoji="📝"
+            isOpen={expandedSections.transaction}
+            onClick={() => toggleSection("transaction")}
+          />
+          <SectionWrapper isOpen={expandedSections.transaction}>
             <li>
               <Link
                 to="/workload-dashboard/workload/entry"

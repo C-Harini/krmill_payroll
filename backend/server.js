@@ -220,20 +220,6 @@ async function seedDefaultUser() {
 
 async function syncDbChanges() {
   try {
-    await db.DepartmentAttendance.sync();
-    console.log("✅ hr_department_attendance table verified/synced successfully");
-  } catch (err) {
-    console.log("ℹ️ hr_department_attendance table sync status:", err.message);
-  }
-
-  try {
-    await db.DiscrepancyApproval.sync({ alter: true });
-    console.log("✅ discrepancy_approvals table verified/synced successfully");
-  } catch (err) {
-    console.log("ℹ️ discrepancy_approvals table sync status:", err.message);
-  }
-
-  try {
     await db.sequelize.query("ALTER TABLE users MODIFY COLUMN role ENUM('Staff', 'Admin', 'Department Admin', 'Super Admin', 'HR', 'QC HR') NOT NULL DEFAULT 'Staff';");
     console.log("✅ Users table role ENUM updated successfully with 'HR' and 'QC HR'");
   } catch (err) {
@@ -273,6 +259,20 @@ async function syncDbChanges() {
     await db.sequelize.query("ALTER TABLE ot_hours ADD UNIQUE KEY ot_hours_employee_id_date_scope (employeeId, date, entryScope);");
     console.log("✅ Updated unique index on ot_hours to include entryScope");
   } catch (err) { }
+
+  try {
+    await db.DepartmentAttendance.sync();
+    console.log("✅ hr_department_attendance table verified/synced successfully");
+  } catch (err) {
+    console.log("ℹ️ hr_department_attendance table sync status:", err.message);
+  }
+
+  try {
+    await db.DiscrepancyApproval.sync({ alter: true });
+    console.log("✅ discrepancy_approvals table verified/synced successfully");
+  } catch (err) {
+    console.log("ℹ️ discrepancy_approvals table sync status:", err.message);
+  }
 
   try {
     await db.sequelize.query("ALTER TABLE attendances ADD COLUMN departmentId INT NULL;");
@@ -353,10 +353,12 @@ async function syncDbChanges() {
 }
 
 db.sequelize
-  .sync({ alter: false })
+  .authenticate()
   .then(async () => {
-    await seedDefaultUser();
+    console.log("✅ Database connected successfully");
     await syncDbChanges();
+    await db.sequelize.sync({ alter: false });
+    await seedDefaultUser();
     initAttendanceCrons();
 
     const server = app.listen(PORT, () => {

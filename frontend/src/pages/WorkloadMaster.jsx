@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
-import API from "../../api";
+import API from "../api";
 import { toast } from "react-toastify";
 import {
   Search,

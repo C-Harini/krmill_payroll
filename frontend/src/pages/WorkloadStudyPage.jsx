@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
-import API from "../../api";
+import API from "../api";
 import { toast } from "react-toastify";
 import { Plus, Save, X, Calendar, Edit3 } from "lucide-react";
 

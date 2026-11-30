@@ -69,13 +69,13 @@ import BonusReport from "./pages/BonusReport";
 import WorkloadManagement from "./pages/WorkloadManagement";
 
 // HR2 Workload Management Module Components
-import WorkloadDashboardLayout from "./pages/workload/WorkloadDashboardLayout";
-import WorkloadMaster from "./pages/workload/WorkloadMaster";
-import WorkloadEmployee from "./pages/workload/WorkloadEmployee";
-import WorkloadEntry from "./pages/workload/WorkloadEntry";
-import WorkloadDepartmentReports from "./pages/workload/WorkloadDepartmentReports";
-import WorkloadStudyPage from "./pages/workload/WorkloadStudyPage";
-import WorkloadPlaceholder from "./pages/workload/WorkloadPlaceholder";
+import WorkloadDashboardLayout from "./pages/WorkloadDashboardLayout";
+import WorkloadMaster from "./pages/WorkloadMaster";
+import WorkloadEmployee from "./pages/WorkloadEmployee";
+import WorkloadEntry from "./pages/WorkloadEntry";
+import WorkloadDepartmentReports from "./pages/WorkloadDepartmentReports";
+import WorkloadStudyPage from "./pages/WorkloadStudyPage";
+import WorkloadPlaceholder from "./pages/WorkloadPlaceholder";
 
 function NotFound() {
   return (

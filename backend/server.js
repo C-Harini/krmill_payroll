@@ -100,62 +100,62 @@ async function seedDefaultUser() {
       }
     });
 
-    const defaultEmail = process.env.DEFAULT_USER_EMAIL || "admin@kayaar.com";
-    const defaultPassword = process.env.DEFAULT_USER_PASSWORD || "password123";
-
-    try {
-      const existingUser = await db.User.findOne({ where: { email: defaultEmail } });
-      if (!existingUser) {
-        const hashedPassword = await bcrypt.hash(defaultPassword, 10);
-        await db.User.create({
-          email: defaultEmail,
-          password: hashedPassword,
-          phoneNumber: "9999999999",
-          role: "Admin",
-          status: "Active",
-          companyId: company.id,
-          firstName: "System",
-          lastName: "Admin"
-        });
-        console.log(`\n==========================================`);
-        console.log(`✅ Default admin user created successfully!`);
-        console.log(`📧 Email: ${defaultEmail}`);
-        console.log(`🔑 Password: ${defaultPassword}`);
-        console.log(`==========================================\n`);
-      } else {
-        console.log("ℹ️ Default admin user already exists.");
+    const defaultUsers = [
+      {
+        label: "admin",
+        email: process.env.DEFAULT_USER_EMAIL || "admin@kayaar.com",
+        password: process.env.DEFAULT_USER_PASSWORD || "password123",
+        phoneNumber: "9999999999",
+        role: "Admin",
+        firstName: "System",
+        lastName: "Admin"
+      },
+      {
+        label: "HR",
+        email: "hr@kayaar.com",
+        password: "password123",
+        phoneNumber: "8888888888",
+        role: "HR",
+        firstName: "HR",
+        lastName: "Manager"
+      },
+      {
+        label: "HR2",
+        email: "hr2@kayaar.com",
+        password: "password123",
+        phoneNumber: "7777777777",
+        role: "HR",
+        firstName: "HR2",
+        lastName: "Workload"
       }
-    } catch (err) {
-      console.warn("⚠️ Warning seeding default admin user:", err.message);
-    }
+    ];
 
-    try {
-      // Seed default HR User
-      const hrEmail = "hr@kayaar.com";
-      const hrPassword = "password123";
-      const existingHR = await db.User.findOne({ where: { email: hrEmail } });
-      if (!existingHR) {
-        const hashedHRPassword = await bcrypt.hash(hrPassword, 10);
-        await db.User.create({
-          email: hrEmail,
-          password: hashedHRPassword,
-          phoneNumber: "8888888888",
-          role: "HR",
-          status: "Active",
-          companyId: company.id,
-          firstName: "HR",
-          lastName: "Manager"
-        });
-        console.log(`\n==========================================`);
-        console.log(`✅ Default HR user created successfully!`);
-        console.log(`📧 Email: ${hrEmail}`);
-        console.log(`🔑 Password: ${hrPassword}`);
-        console.log(`==========================================\n`);
-      } else {
-        console.log("ℹ️ Default HR user already exists.");
+    for (const userCfg of defaultUsers) {
+      try {
+        const existingUser = await db.User.findOne({ where: { email: userCfg.email } });
+        if (!existingUser) {
+          const hashedPassword = await bcrypt.hash(userCfg.password, 10);
+          await db.User.create({
+            email: userCfg.email,
+            password: hashedPassword,
+            phoneNumber: userCfg.phoneNumber,
+            role: userCfg.role,
+            status: "Active",
+            companyId: company.id,
+            firstName: userCfg.firstName,
+            lastName: userCfg.lastName
+          });
+          console.log(`\n==========================================`);
+          console.log(`✅ Default ${userCfg.label} user created successfully!`);
+          console.log(`📧 Email: ${userCfg.email}`);
+          console.log(`🔑 Password: ${userCfg.password}`);
+          console.log(`==========================================\n`);
+        } else {
+          console.log(`ℹ️ Default ${userCfg.label} user already exists.`);
+        }
+      } catch (err) {
+        console.warn(`⚠️ Warning seeding default ${userCfg.label} user:`, err.message);
       }
-    } catch (err) {
-      console.warn("⚠️ Warning seeding default HR user:", err.message);
     }
 
     // Seed employment types

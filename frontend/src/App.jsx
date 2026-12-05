@@ -68,6 +68,15 @@ import DiscrepancyReport from "./pages/DiscrepancyReport";
 import BonusReport from "./pages/BonusReport";
 import WorkloadManagement from "./pages/WorkloadManagement";
 
+// HR2 Workload Management Module Components
+import WorkloadDashboardLayout from "./pages/WorkloadDashboardLayout";
+import WorkloadMaster from "./pages/WorkloadMaster";
+import WorkloadEmployee from "./pages/WorkloadEmployee";
+import WorkloadEntry from "./pages/WorkloadEntry";
+import WorkloadDepartmentReports from "./pages/WorkloadDepartmentReports";
+import WorkloadStudyPage from "./pages/WorkloadStudyPage";
+import WorkloadPlaceholder from "./pages/WorkloadPlaceholder";
+
 function NotFound() {
   return (
     <div className="flex items-center justify-center h-screen bg-gradient-to-br from-slate-50 to-slate-100">
@@ -104,7 +113,10 @@ function PublicRoute({ children }) {
   const token = sessionStorage.getItem("token");
   if (token) {
     try {
-      const role = jwtDecode(token).role;
+      const decoded = jwtDecode(token);
+      if (decoded.email && decoded.email.toLowerCase() === "hr2@kayaar.com") {
+        return <Navigate to="/workload-dashboard" />;
+      }
       return <Navigate to="/dashboard" />;
     } catch {
       sessionStorage.removeItem("token");
@@ -269,6 +281,55 @@ function App() {
 
         <Route path="/strength-report" element={<Navigate to="/dashboard/strength-report" replace />} />
         <Route path="/strength-report-old" element={<Navigate to="/dashboard/strength-report-old" replace />} />
+
+        {/* ===================== HR2 WORKLOAD MANAGEMENT MODULE ===================== */}
+        <Route
+          path="/workload-dashboard"
+          element={
+            <PrivateRoute>
+              <WorkloadDashboardLayout />
+            </PrivateRoute>
+          }
+        >
+          <Route index element={<Navigate to="/workload-dashboard/workload/master" replace />} />
+          
+          {/* Main Tab 1: Workload */}
+          <Route path="workload/master" element={<WorkloadMaster />} />
+          <Route path="workload/employee" element={<WorkloadEmployee />} />
+          <Route path="workload/entry" element={<WorkloadEntry />} />
+
+          {/* Main Tab 2: Department Reports */}
+          <Route
+            path="department-reports"
+            element={<WorkloadDepartmentReports />}
+          />
+
+          {/* Main Tab 3: Study */}
+          <Route
+            path="study/preparatory"
+            element={<WorkloadStudyPage studyType="preparatory" title="Preparatory" />}
+          />
+          <Route
+            path="study/preparatory-trainee"
+            element={<WorkloadStudyPage studyType="preparatory-trainee" title="Preparatory Trainee" />}
+          />
+          <Route
+            path="study/sider"
+            element={<WorkloadStudyPage studyType="sider" title="Sider" />}
+          />
+          <Route
+            path="study/sider-trainee"
+            element={<WorkloadStudyPage studyType="sider-trainee" title="Sider Trainee" />}
+          />
+          <Route
+            path="study/auto"
+            element={<WorkloadStudyPage studyType="auto" title="Auto" />}
+          />
+          <Route
+            path="study/auto-trainee"
+            element={<WorkloadStudyPage studyType="auto-trainee" title="Auto Trainee" />}
+          />
+        </Route>
 
         <Route path="*" element={<NotFound />} />
       </Routes>
